@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Profissões Regulamentadas no Canadá</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header>
+  <h1>🇨🇦 Profissões Regulamentadas no Canadá</h1>
+  <p>Funções regulamentadas e em alta demanda · Caminho de documentação · Como aplicar</p>
+</header>
+
+<section class="busca-filtros">
+  <div class="campo">
+    <label>Buscar profissão, órgão ou certificação</label>
+    <input type="text" id="busca" placeholder="Ex: enfermeiro, eletricista, CPA...">
+  </div>
+  <div class="campo">
+    <label>Categoria</label>
+    <select id="categoria">
+      <option value="">Todas</option>
+    </select>
+  </div>
+  <div class="campo">
+    <label>Província</label>
+    <select id="provincia">
+      <option value="">Todas</option>
+    </select>
+  </div>
+  <div class="campo">
+    <label>Demanda</label>
+    <select id="demanda">
+      <option value="">Qualquer</option>
+      <option value="Alta">Alta</option>
+      <option value="Média">Média</option>
+      <option value="Baixa">Baixa</option>
+    </select>
+  </div>
+  <div class="campo" style="align-self: end;">
+    <label>Regulamentada</label>
+    <select id="regulamentada">
+      <option value="">Ambas</option>
+      <option value="sim">Sim</option>
+      <option value="não">Não</option>
+    </select>
+  </div>
+  <div class="campo" style="align-self: end; grid-column: span 2;">
+    <button id="limpar-filtros" class="btn btn-outline" style="width: 100%;">Limpar filtros</button>
+  </div>
+</section>
+
+<div class="container">
+  <div class="resultados-info" id="info">Carregando...</div>
+  <div class="grid" id="grid"></div>
+</div>
+
+<footer>
+  <p class="aviso">Dados ilustrativos. Sempre verifique os requisitos atualizados nas fontes oficiais antes de tomar decisões de imigração ou licenciamento.</p>
+  <p>
+    Fontes: <a href="https://www.cicic.ca/" target="_blank" rel="noopener noreferrer">CICIC</a> ·
+    <a href="https://www.jobbank.gc.ca/" target="_blank" rel="noopener noreferrer">Job Bank Canadá</a> ·
+    <a href="https://www.canada.ca/en/immigration-refugees-citizenship.html" target="_blank" rel="noopener noreferrer">IRCC / Canada.ca</a> ·
+    <a href="https://www.red-seal.ca/" target="_blank" rel="noopener noreferrer">Red Seal</a>
+  </p>
+  <p style="margin-top: 0.5rem;">&copy; 2026 - Site criado para auxiliar na imigração e reconhecimento de credenciais no Canadá.</p>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

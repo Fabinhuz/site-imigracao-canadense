@@ -1,0 +1,327 @@
+/* Site - Profissões Regulamentadas no Canadá */
+:root {
+  --cor-primaria: #0033A0;      /* Azul Canadá */
+  --cor-primaria-escura: #002171;
+  --cor-secundaria: #CE1126;    /* Vermelho Canadá */
+  --cor-fundo: #f7f9fc;
+  --cor-card: #ffffff;
+  --cor-texto: #1f2937;
+  --cor-texto-suave: #4b5563;
+  --cor-borda: #e5e7eb;
+  --cor-alta: #16a34a;          /* verde para alta demanda */
+  --cor-media: #ca8a04;         /* amarelo/âmbar */
+  --cor-baixa: #dc2626;         /* vermelho para baixa */
+  --sombra: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  --raio: 12px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+  background: var(--cor-fundo);
+  color: var(--cor-texto);
+  line-height: 1.5;
+}
+
+/* Header */
+header {
+  background: var(--cor-primaria);
+  color: #fff;
+  padding: 1.5rem 1rem;
+  text-align: center;
+  box-shadow: var(--sombra);
+}
+
+header h1 {
+  font-size: 1.75rem;
+  margin-bottom: 0.25rem;
+}
+
+header p {
+  font-size: 0.95rem;
+  opacity: 0.95;
+}
+
+/* Busca e filtros */
+.busca-filtros {
+  max-width: 1000px;
+  margin: 1.5rem auto;
+  padding: 0 1rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+@media (min-width: 768px) {
+  .busca-filtros {
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+  }
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.campo label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--cor-texto-suave);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.campo input,
+.campo select {
+  padding: 0.6rem 0.8rem;
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  font-size: 1rem;
+  background: #fff;
+}
+
+.campo input:focus,
+.campo select:focus {
+  outline: none;
+  border-color: var(--cor-primaria);
+  ring: 0 0 0 3px rgba(0, 51, 160, 0.15);
+}
+
+/* Container de resultados */
+.container {
+  max-width: 1000px;
+  margin: 0 auto 3rem;
+  padding: 0 1rem;
+}
+
+.resultados-info {
+  margin-bottom: 1rem;
+  font-size: 0.95rem;
+  color: var(--cor-texto-suave);
+}
+
+.resultados-info b {
+  color: var(--cor-primaria);
+}
+
+/* Cards */
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+@media (min-width: 640px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.card {
+  background: var(--cor-card);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  padding: 1.25rem;
+  box-shadow: var(--sombra);
+  transition: transform 0.15s, box-shadow 0.15s;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  border-color: var(--cor-primaria);
+}
+
+.card h3 {
+  font-size: 1.15rem;
+  color: var(--cor-primaria-escura);
+  margin-bottom: 0.25rem;
+}
+
+.card .noc {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--cor-secundaria);
+  background: #fdecea;
+  padding: 0.15rem 0.5rem;
+  border-radius: 6px;
+  display: inline-block;
+  margin-bottom: 0.25rem;
+}
+
+.card p {
+  font-size: 0.9rem;
+  color: var(--cor-texto-suave);
+  margin: 0.1rem 0;
+}
+
+.card .tag {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-right: 0.4rem;
+}
+
+.tag-alta { background: #dcfce7; color: var(--cor-alta); }
+.tag-media { background: #fef3c7; color: var(--cor-media); }
+.tag-baixa { background: #fee2e2; color: var(--cor-baixa); }
+
+.card .regulado {
+  margin-top: 0.3rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.card .regulado.sim { color: var(--cor-alta); }
+.card .regulado.nao { color: var(--cor-texto-suave); }
+
+.card .acoes {
+  margin-top: auto;
+  display: flex;
+  gap: 0.5rem;
+}
+
+.btn {
+  padding: 0.5rem 0.8rem;
+  border-radius: 8px;
+  border: none;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+  text-align: center;
+}
+
+.btn-primario {
+  background: var(--cor-primaria);
+  color: #fff;
+  flex: 1;
+}
+
+.btn-primario:hover {
+  background: var(--cor-primaria-escura);
+}
+
+.btn-outline {
+  background: #fff;
+  color: var(--cor-primaria);
+  border: 1px solid var(--cor-primaria);
+  flex: 1;
+}
+
+.btn-outline:hover {
+  background: #f0f7ff;
+}
+
+/* Painel de detalhes (expansível) */
+.detalhes {
+  display: none;
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--cor-borda);
+  animation: abrir 0.2s ease;
+}
+
+.detalhes.aberto {
+  display: block;
+}
+
+@keyframes abrir {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.detalhes h4 {
+  font-size: 0.9rem;
+  color: var(--cor-primaria-escura);
+  margin-bottom: 0.5rem;
+}
+
+.detalhes ul {
+  list-style: disc inside;
+  padding-left: 0.2rem;
+}
+
+.detalhes li {
+  margin-bottom: 0.35rem;
+  font-size: 0.88rem;
+  color: var(--cor-texto-suave);
+}
+
+.detalhes .como-aplicar {
+  margin-top: 0.75rem;
+  font-size: 0.88rem;
+}
+
+.detalhes .link {
+  margin-top: 0.75rem;
+  font-size: 0.85rem;
+}
+
+.detalhes .link a {
+  color: var(--cor-primaria);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.detalhes .link a:hover {
+  text-decoration: underline;
+}
+
+/* Vazio */
+.vazio {
+  text-align: center;
+  padding: 3rem 1rem;
+  color: var(--cor-texto-suave);
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  padding: 2rem 1rem;
+  color: var(--cor-texto-suave);
+  font-size: 0.85rem;
+  border-top: 1px solid var(--cor-borda);
+}
+
+footer a {
+  color: var(--cor-primaria);
+  text-decoration: none;
+}
+
+footer a:hover {
+  text-decoration: underline;
+}
+
+.aviso {
+  font-size: 0.8rem;
+  color: #6b7280;
+  font-style: italic;
+}
+
+/* Utilitários */
+.esconder { display: none !important; }
